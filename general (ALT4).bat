@@ -31,7 +31,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
---name="domain quic" ^
+--name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
 --hostlist="%LISTS%list-general-user.txt" ^
@@ -43,30 +43,31 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=fake:blob=quic_google:repeats=6 ^
 --new ^
 
---name="discord voice" ^
+--name="Discord Voice" ^
 --filter-udp=19294-19344,50000-50100 ^
 --filter-l7=discord,stun ^
 --payload=discord_ip_discovery,stun ^
 --lua-desync=fake:blob=discord_udp:repeats=6 ^
 --new ^
 
---name="discord media" ^
+--name="Discord Media" ^
 --filter-tcp=2053,2083,2087,2096,8443 ^
 --hostlist-domains=discord.media ^
 --payload=tls_client_hello ^
+--lua-desync=fake:blob=stun1:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
---lua-desync=multisplit:pos=sniext+1,midsld:seqovl=1 ^
+--lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --new ^
 
---name="youtube" ^
+--name="Youtube" ^
 --filter-tcp=443 ^
 --hostlist="%LISTS%list-google.txt" ^
 --payload=tls_client_hello ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:ip_id=zero ^
---lua-desync=multisplit:pos=sniext+1,midsld:seqovl=1:ip_id=zero ^
+--lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=670:seqovl_pattern=tls_google:ip_id=zero ^
 --new ^
 
---name="domain tls" ^
+--name="Domain TLS" ^
 --filter-tcp=80,443 ^
 --hostlist="%LISTS%list-general.txt" ^
 --hostlist="%LISTS%list-general-user.txt" ^
@@ -77,12 +78,12 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --payload=tls_client_hello ^
 --lua-desync=fake:blob=stun1:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
---lua-desync=multisplit:pos=sniext+1,midsld:seqovl=1 ^
+--lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --payload=http_req ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --new ^
 
---name="ip quic" ^
+--name="IP Quic" ^
 --filter-udp=443 ^
 --ipset="%LISTS%ipset-all.txt" ^
 --hostlist-exclude="%LISTS%list-exclude.txt" ^
@@ -93,7 +94,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=fake:blob=quic_google:repeats=6 ^
 --new ^
 
---name="ip tls" ^
+--name="IP TLS" ^
 --filter-tcp=80,443,8443 ^
 --ipset="%LISTS%ipset-all.txt" ^
 --hostlist-exclude="%LISTS%list-exclude.txt" ^
@@ -103,19 +104,19 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --payload=tls_client_hello ^
 --lua-desync=fake:blob=stun1:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
---lua-desync=multisplit:pos=sniext+1,midsld:seqovl=1 ^
+--lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --payload=http_req ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --new ^
 
---name="photonengine udp" ^
+--name="Photonengine UDP" ^
 --filter-udp=5055,5056,27001,27002 ^
 --out-range=-n4 ^
 --payload=all ^
 --lua-desync=fake:blob=game_udp:repeats=12:payload=all ^
 --new ^
 
---name="gamefiltertcp" ^
+--name="GameFilter TCP" ^
 --filter-tcp=%GameFilterTCP% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
@@ -124,12 +125,12 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --payload=tls_client_hello,unknown ^
 --lua-desync=fake:blob=stun1:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:payload=tls_client_hello,unknown ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:payload=tls_client_hello,unknown ^
---lua-desync=multisplit:pos=sniext+1,midsld:seqovl=1:payload=tls_client_hello ^
+--lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=670:seqovl_pattern=tls_google:payload=tls_client_hello ^
 --payload=http_req ^
 --lua-desync=fake:blob=tls_google:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --new ^
 
---name="gamefilterudp" ^
+--name="GameFilter UDP" ^
 --filter-udp=%GameFilterUDP% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^

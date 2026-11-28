@@ -23,13 +23,14 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 
 --blob=quic_google:@"%BIN%quic_initial_www_google_com.bin" ^
 --blob=discord_udp:@"%BIN%ACTIVE_DISCORD_UDP.bin" ^
+--blob=stun2:@"%BIN%stun2.bin" ^
 --blob=game_udp:@"%BIN%ACTIVE_GAME_UDP.bin" ^
 
 --wf-tcp-out=80,443,2053,2083,2087,2096,8443,%GameFilterTCP% ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
---name="domain quic" ^
+--name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
 --hostlist="%LISTS%list-general-user.txt" ^
@@ -41,32 +42,37 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=fake:blob=quic_google:repeats=6 ^
 --new ^
 
---name="discord voice" ^
+--name="Discord Voice" ^
 --filter-udp=19294-19344,50000-50100 ^
 --filter-l7=discord,stun ^
 --payload=discord_ip_discovery,stun ^
 --lua-desync=fake:blob=discord_udp:repeats=6 ^
 --new ^
 
---name="tcp all syndata multidisorder" ^
---filter-l3=ipv4 ^
+--name="Domain TLS" ^
 --filter-tcp=80,443,2053,2083,2087,2096,8443 ^
+--hostlist="%LISTS%list-general.txt" ^
+--hostlist="%LISTS%list-general-user.txt" ^
+--hostlist="%LISTS%list-google.txt" ^
+--hostlist-exclude="%LISTS%list-exclude.txt" ^
+--hostlist-exclude="%LISTS%list-exclude-user.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
---out-range=-n4 ^
 --lua-desync=syndata ^
---payload=all ^
---lua-desync=multidisorder:pos=midsld ^
+--payload=tls_client_hello,http_req ^
+--lua-desync=fake:blob=stun2:repeats=3:tcp_seq=-10000:tcp_ack=-66000:ip_id=zero ^
+--lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=7:tcp_seq=-10000:tcp_ack=-66000:ip_id=zero ^
+--lua-desync=multidisorder:pos=1,midsld ^
 --new ^
 
---name="photonengine udp" ^
+--name="Photonengine Udp" ^
 --filter-udp=5055,5056,27001,27002 ^
 --out-range=-n4 ^
 --payload=all ^
 --lua-desync=fake:blob=game_udp:repeats=12:payload=all ^
 --new ^
 
---name="gamefiltertcp" ^
+--name="GameFilter TCP" ^
 --filter-tcp=%GameFilterTCP% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
@@ -77,7 +83,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=multidisorder:pos=midsld:payload=all ^
 --new ^
 
---name="ip quic" ^
+--name="IP Quic" ^
 --filter-udp=443 ^
 --ipset="%LISTS%ipset-all.txt" ^
 --hostlist-exclude="%LISTS%list-exclude.txt" ^
@@ -88,7 +94,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=fake:blob=quic_google:repeats=6 ^
 --new ^
 
---name="gamefilterudp" ^
+--name="GameFilter UDP" ^
 --filter-udp=%GameFilterUDP% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
