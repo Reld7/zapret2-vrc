@@ -24,7 +24,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --blob=quic_google:@"%BIN%quic_initial_www_google_com.bin" ^
 --blob=discord_udp:@"%BIN%ACTIVE_DISCORD_UDP.bin" ^
 --blob=tls_google:@"%BIN%tls_clienthello_www_google_com.bin" ^
---blob=quic_yandex:@"%BIN%quic_initial_quic_egress_yandex_net_no_kyber_ff.bin" ^
 --blob=game_udp:@"%BIN%ACTIVE_GAME_UDP.bin" ^
 --blob=stun2:@"%BIN%stun2.bin" ^
 

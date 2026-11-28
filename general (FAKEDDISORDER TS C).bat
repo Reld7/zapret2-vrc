@@ -29,7 +29,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --blob=tls_gov:@"%BIN%tls_clienthello_lk_zakupki_gov_ru_no_kyber_gost_yandex.bin" ^
 --blob=tls_gov_kyber:@"%BIN%tls_clienthello_zakupki_gov_ru_kyber_gost_yandex.bin" ^
 --blob=stun1:@"%BIN%stun.bin" ^
---blob=quic_yandex:@"%BIN%quic_initial_quic_egress_yandex_net_no_kyber_ff.bin" ^
 --blob=quic_okcdn:@"%BIN%quic_initial_api_okcdn_ru_no_kyber_openssl.bin" ^
 --blob=game_udp:@"%BIN%ACTIVE_GAME_UDP.bin" ^
 
@@ -74,7 +73,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --filter-tcp=443 ^
 --hostlist="%LISTS%list-google.txt" ^
 --payload=tls_client_hello ^
---lua-desync=fake:blob=tls_google:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000:ip_id=zero ^
+--lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000:ip_id=zero ^
 --lua-desync=fakeddisorder:pos=1:pattern=tls_google:tcp_ts=-600000:ip_id=zero ^
 --new ^
 

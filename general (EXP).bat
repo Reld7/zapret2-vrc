@@ -22,7 +22,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-init=@"%LUA%zapret-auto.lua" ^
 
 --blob=quic_google:@"%BIN%quic_initial_www_google_com.bin" ^
---blob=quic_yandex:@"%BIN%quic_initial_quic_egress_yandex_net_no_kyber_ff.bin" ^
 --blob=quic_4pda:@"%BIN%quic_initial_4pda_to.bin" ^
 --blob=discord_udp:@"%BIN%ACTIVE_DISCORD_UDP.bin" ^
 --blob=game_udp:@"%BIN%ACTIVE_GAME_UDP.bin" ^
