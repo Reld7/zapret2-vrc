@@ -1,5 +1,5 @@
 @echo off
-set "LOCAL_VERSION=1.10.4r7"
+set "LOCAL_VERSION=2.0.0"
 
 :: External commands
 if "%~1"=="status_zapret" (
@@ -71,7 +71,12 @@ echo.  !CurrentStrategy!
 echo   ----------------------------------------
 echo.
 echo   :: SERVICE
-echo      1. Install Service
+sc query "zapret" >nul 2>&1
+if errorlevel 1 (
+    echo      1. Install Service
+) else (
+    echo      1. Reinstall Service
+)
 echo      2. Remove Services
 echo      3. Check Status
 echo.
@@ -204,9 +209,9 @@ if !errorlevel!==0 (
     echo Service "%SRVCNAME%" is not installed.
 )
 
-tasklist /FI "IMAGENAME eq winws2.exe" | find /I "winws2.exe" > nul
+tasklist | findstr /I /L /C:"winws.exe" /C:"winws2.exe" > nul
 if !errorlevel!==0 (
-    taskkill /IM winws2.exe /F > nul
+    taskkill /IM winws.exe /IM winws2.exe /F > nul 2>&1
 )
 
 sc query "WinDivert" >nul 2>&1
@@ -266,53 +271,57 @@ if not defined selectedFile (
     goto menu
 )
 
-:: Args that should be followed by value
-set "args_with_value=sni host altorder"
-
-:: Parsing args (simple parser - preserves = in lua-desync params)
-set "args="
+:: Parsing args
+set "args=--chdir"
 set "capture=0"
-set "BIN=%~dp0bin\"
-set "LISTS=%~dp0lists\"
-set "WD=%~dp0windivert.filter\"
-set "LUA=%~dp0lua\"
 set QUOTE="
 
-for /f "tokens=*" %%a in ('type "!selectedFile!"') do (
+for /f "usebackq tokens=*" %%a in ("!selectedFile!") do (
     set "line=%%a"
-    if "!line:~-1!"=="^" set "line=!line:~0,-1!"
-    call set "line=%%line:^!=EXCL_MARK%%"
-    call set "line=!line!"
-
-    echo !line! | findstr /i "winws2.exe" >nul
-    if not errorlevel 1 (
-        set "capture=1"
+    if !capture!==0 if /i "!line:~0,6!"=="start " (
+        set "tail=!line:*winws2.exe"=!"
+        if not "!tail!"=="!line!" (
+            set "line=!tail!"
+            set "capture=1"
+        )
     )
 
     if !capture!==1 (
-        if not defined args (
-            set "line=!line:*winws2.exe"=!"
-            set "args= --chdir"
+        if "!line:~-1!"=="^" (
+            set "line=!line:~0,-1!"
+        ) else (
+            set "capture=2"
         )
+        if "!line:~0,1!"==" " set "line=!line:~1!"
+        if "!line:~-1!"==" " set "line=!line:~0,-1!"
 
-        set "temp_args=!line:%QUOTE%=\%QUOTE%!"
-        if not "!temp_args!"=="" (
-            set "args=!args! !temp_args!"
-        )
+        set "line=!line:%%BIN%%=.\!"
+        set "line=!line:%%LISTS%%=..\lists\!"
+        set "line=!line:%%LUA%%=..\lua\!"
+        set "line=!line:%%WD%%=..\windivert.filter\!"
+        set "line=!line:%%GameFilter%%=%GameFilter%!"
+        set "line=!line:%%GameFilterTCP%%=%GameFilterTCP%!"
+        set "line=!line:%%GameFilterUDP%%=%GameFilterUDP%!"
+        set "args=!args! !line!"
     )
 )
+
+if not !capture!==2 (
+    echo Could not read the winws2 command from "!selectedFile!".
+    pause
+    goto menu
+)
+set "ARGS=!args:%QUOTE%=\%QUOTE%!"
 
 :: Creating service with parsed args
 call :tcp_enable
 
-set ARGS=%args%
-call set "ARGS=%%ARGS:EXCL_MARK=^!%%"
 echo Final args: !ARGS!
 set SRVCNAME=zapret
 
 net stop %SRVCNAME% >nul 2>&1
 sc delete %SRVCNAME% >nul 2>&1
-sc create %SRVCNAME% binPath= "\"%BIN_PATH%winws2.exe\" !ARGS!" DisplayName= "zapret" start= auto
+sc create %SRVCNAME% binPath= "\"!BIN_PATH!winws2.exe\" !ARGS!" DisplayName= "zapret" start= auto
 sc description %SRVCNAME% "Zapret DPI bypass software"
 sc start %SRVCNAME%
 for %%F in ("!file%choice%!") do (
@@ -1073,6 +1082,11 @@ cls
 
 set "listFile=%~dp0lists\ipset-all.txt"
 set "url=https://raw.githubusercontent.com/Flowseal/zapret-discord-youtube/refs/heads/main/.service/ipset-service.txt"
+
+call :ipset_switch_status
+if /i not "!IPsetStatus!"=="loaded" (
+    call :PrintYellow "[WARNING] A successful update will reset the IPSet filter from '!IPsetStatus!' to 'loaded'."
+)
 
 echo Updating ipset-all...
 
