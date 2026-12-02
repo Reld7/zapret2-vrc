@@ -891,15 +891,16 @@ if not exist "%YoutubeWSFile%" set "YoutubeWSRequestedMode=ws-disorder"
 
 :: Mode name, ClientHello actions, optional global argument.
 call :youtube_ws_mode disabled
-call :youtube_ws_mode ws-fake "--lua-desync=fake:blob=gz:tcp_seq=-10000:tcp_ack=-66000:ip_id=zero:repeats=5 --lua-desync=multidisorder:pos=1,midsld:ip_id=zero" "--blob=gz:0x00000000"
-call :youtube_ws_mode ws-disorder "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero"
-call :youtube_ws_mode ws-disorder2 "--lua-desync=multidisorder:pos=1,sld+2,midsld+2,endhost-3:ip_id=zero"
+call :youtube_ws_mode ws-fake "--lua-desync=fake:blob=rnd:repeats=6:tcp_ts=-600000:ip_id=zero --lua-desync=multidisorder:pos=1,2,3,host+8,midsld" "--blob=rnd:0x734f02a600b8fb942849fcf28596f2c70236e47b"
+call :youtube_ws_mode ws-disorder "--lua-desync=multidisorder:pos=1,midsld-1"
+call :youtube_ws_mode ws-disorder2 "--lua-desync=multidisorder:pos=1,sld+2,midsld+2,endhost-3"
+call :youtube_ws_mode ws-fakeddisorder "--lua-desync=fake:blob=rnd:repeats=6:tcp_ts=-600000:ip_id=zero --lua-desync=fakeddisorder:pos=1,2,3,host+8,midsld,endsld:pattern=rnd:tcp_ts=-600000" "--blob=rnd:0x2d9587a16715a65f7fbc29429c8a3bc1652bf33ef7d70f95fe138d"
 
 if not exist "%YoutubeWSFile%" call :save_youtube_ws_settings
 if /i "%YoutubeWSMode%"=="disabled" exit /b 0
 
 :: Both launch paths resolve these Lua files from bin.
-set "YoutubeWSOptions=--wf-tcp-empty=1 --ipcache-hostname=1 --lua-init=@"..\lua\wssize-compensate.lua" --lua-init=@"..\lua\wssize-retry.lua""
+set "YoutubeWSOptions=--wf-tcp-empty=1 --ipcache-hostname=1 --wf-udp-in=53 --wf-filter-lan=0 --lua-init=@"..\lua\wssize-compensate.lua" --lua-init=@"..\lua\wssize-retry.lua""
 if defined YoutubeWSExtra set "YoutubeWSOptions=%YoutubeWSOptions% %YoutubeWSExtra%"
 set "YoutubeWSProfile=--name=GooglevideoWS --filter-tcp=443 --hostlist-domains=googlevideo.com --payload=all --in-range=-s1 --lua-desync=wssize_first_retry --lua-desync=wssize_compensate --in-range=x --lua-desync=wssize:wsize=1:scale=1 --payload=tls_client_hello %YoutubeWSActions% --new"
 exit /b 0
