@@ -6,6 +6,7 @@ cd /d "%~dp0"
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
+call service.bat load_youtube_ws
 call service.bat load_user_lists
 echo:
 
@@ -15,7 +16,7 @@ set "WD=%~dp0windivert.filter\"
 set "LUA=%~dp0lua\"
 cd /d %BIN%
 
-start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
+start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --lua-init=@"%LUA%zapret-lib.lua" ^
 --lua-init=@"%LUA%zapret-antidpi.lua" ^
@@ -34,6 +35,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
+%YoutubeWSProfile% ^
 --name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
@@ -60,15 +62,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --payload=tls_client_hello ^
 --lua-desync=fake:blob=tls_vk:repeats=4:tcp_ts=-600000 ^
 --lua-desync=multisplit:pos=1:seqovl=384:seqovl_pattern=stun2 ^
---new ^
-
---name="Googlevideo" ^
---filter-tcp=443 ^
---hostlist-domains=googlevideo.com ^
---payload=tls_client_hello ^
---lua-desync=fake:blob=zero4:repeats=5:tcp_ts=-600000:ip_id=zero ^
---lua-desync=fake:blob=stun2:repeats=5:tcp_ts=-600000:ip_id=zero ^
---lua-desync=multidisorder:pos=1,midsld ^
 --new ^
 
 --name="Youtube" ^

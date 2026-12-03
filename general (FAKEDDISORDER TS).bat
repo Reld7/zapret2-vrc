@@ -6,6 +6,7 @@ cd /d "%~dp0"
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
+call service.bat load_youtube_ws
 call service.bat load_user_lists
 echo:
 
@@ -15,7 +16,7 @@ set "WD=%~dp0windivert.filter\"
 set "LUA=%~dp0lua\"
 cd /d %BIN%
 
-start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
+start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --lua-init=@"%LUA%zapret-lib.lua" ^
 --lua-init=@"%LUA%zapret-antidpi.lua" ^
@@ -33,6 +34,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
+%YoutubeWSProfile% ^
 --name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
