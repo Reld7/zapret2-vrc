@@ -6,6 +6,7 @@ cd /d "%~dp0"
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
+call service.bat load_youtube_ws
 call service.bat load_user_lists
 echo:
 
@@ -15,12 +16,13 @@ set "WD=%~dp0windivert.filter\"
 set "LUA=%~dp0lua\"
 cd /d %BIN%
 
-start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
+start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --lua-init=@"%LUA%zapret-lib.lua" ^
 --lua-init=@"%LUA%zapret-antidpi.lua" ^
 --lua-init=@"%LUA%zapret-auto.lua" ^
 
+--blob=zero4:0x0F ^
 --blob=quic_google:@"%BIN%quic_initial_www_google_com.bin" ^
 --blob=discord_udp:@"%BIN%ACTIVE_DISCORD_UDP.bin" ^
 --blob=tls_google:@"%BIN%tls_clienthello_www_google_com.bin" ^
@@ -30,6 +32,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
+%YoutubeWSProfile% ^
 --name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
@@ -53,6 +56,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --filter-tcp=2053,2083,2087,2096,8443 ^
 --hostlist-domains=discord.media ^
 --payload=tls_client_hello ^
+--lua-desync=fake:blob=zero4:repeats=11:tcp_ts=-600000 ^
 --lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000 ^
 --lua-desync=multisplit:pos=1,midsld-1,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --new ^
@@ -61,6 +65,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --filter-tcp=443 ^
 --hostlist="%LISTS%list-google.txt" ^
 --payload=tls_client_hello ^
+--lua-desync=fake:blob=zero4:repeats=11:tcp_ts=-600000 ^
 --lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000:ip_id=zero ^
 --lua-desync=multisplit:pos=1,midsld-1,endhost-1:seqovl=670:seqovl_pattern=tls_google:ip_id=zero ^
 --new ^
@@ -74,6 +79,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
 --payload=tls_client_hello ^
+--lua-desync=fake:blob=zero4:repeats=11:tcp_ts=-600000 ^
 --lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000 ^
 --lua-desync=multisplit:pos=1,midsld-1,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --payload=http_req ^
@@ -100,6 +106,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
 --payload=tls_client_hello ^
+--lua-desync=fake:blob=zero4:repeats=11:tcp_ts=-600000 ^
 --lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000 ^
 --lua-desync=multisplit:pos=1,midsld-1,endhost-1:seqovl=670:seqovl_pattern=tls_google ^
 --payload=http_req ^
@@ -121,6 +128,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
 --out-range=-d4 ^
 --payload=tls_client_hello,unknown ^
+--lua-desync=fake:blob=zero4:repeats=11:tcp_ts=-600000:payload=tls_client_hello,unknown ^
 --lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8:tcp_ts=-600000:payload=tls_client_hello,unknown ^
 --lua-desync=multisplit:pos=1:seqovl=670:seqovl_pattern=tls_google:payload=tls_client_hello ^
 --payload=http_req ^

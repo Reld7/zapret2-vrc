@@ -99,7 +99,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=multisplit:pos=2:seqovl=670:seqovl_pattern=tls_google ^
 --new ^
 
---name="Photonengine Udp" ^
+--name="Photonengine UDP" ^
 --filter-udp=5055,5056,27001,27002 ^
 --out-range=-n4 ^
 --payload=all ^

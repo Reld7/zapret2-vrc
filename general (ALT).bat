@@ -6,6 +6,7 @@ cd /d "%~dp0"
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
+call service.bat load_youtube_ws
 call service.bat load_user_lists
 echo:
 
@@ -15,7 +16,7 @@ set "WD=%~dp0windivert.filter\"
 set "LUA=%~dp0lua\"
 cd /d %BIN%
 
-start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
+start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --lua-init=@"%LUA%zapret-lib.lua" ^
 --lua-init=@"%LUA%zapret-antidpi.lua" ^
@@ -32,6 +33,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
+%YoutubeWSProfile% ^
 --name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
@@ -55,20 +57,16 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --filter-tcp=2053,2083,2087,2096,8443 ^
 --hostlist-domains=discord.media ^
 --payload=tls_client_hello ^
---lua-desync=tls_client_hello_clone:blob=live_tls:sni_del:sni_first=www.google.com ^
---lua-desync=fake:blob=live_tls:repeats=5:tcp_ts=-600000:optional:ip_id=zero ^
---lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=3:tcp_ts=-600000:ip_id=zero ^
---lua-desync=fakedsplit:pos=midsld-1:tcp_ts=-600000:ip_id=zero ^
+--lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=5:tcp_ts=-600000:ip_id=zero ^
+--lua-desync=fakedsplit:pos=1,sld+1,midsld+1:repeats=5:tcp_ts=-600000:nofake4 ^
 --new ^
 
 --name="Youtube" ^
 --filter-tcp=443 ^
 --hostlist="%LISTS%list-google.txt" ^
 --payload=tls_client_hello ^
---lua-desync=tls_client_hello_clone:blob=live_tls:sni_del:sni_first=www.google.com ^
---lua-desync=fake:blob=live_tls:repeats=5:tcp_ts=-600000:optional:ip_id=zero ^
---lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=3:tcp_ts=-600000:ip_id=zero ^
---lua-desync=fakedsplit:pos=1,sld+1,midsld-1:tcp_ts=-600000:ip_id=zero ^
+--lua-desync=fake:blob=fake_default_tls:tls_mod=rnd,dupsid,sni=www.google.com:repeats=6:tcp_ts=-600000:ip_id=zero ^
+--lua-desync=fakedsplit:pos=1,sld+1,midsld+1:seqovl=620:repeats=5:tcp_ts=-600000:nofake4 ^
 --new ^
 
 --name="Domain Tls" ^
@@ -115,7 +113,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --lua-desync=fakedsplit:repeats=6:tcp_ts=-600000 ^
 --new ^
 
---name="Photonengine Udp" ^
+--name="Photonengine UDP" ^
 --filter-udp=5055,5056,27001,27002 ^
 --out-range=-n4 ^
 --payload=all ^

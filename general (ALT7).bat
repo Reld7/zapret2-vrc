@@ -6,6 +6,7 @@ cd /d "%~dp0"
 call service.bat status_zapret
 call service.bat check_updates
 call service.bat load_game_filter
+call service.bat load_youtube_ws
 call service.bat load_user_lists
 echo:
 
@@ -15,7 +16,7 @@ set "WD=%~dp0windivert.filter\"
 set "LUA=%~dp0lua\"
 cd /d %BIN%
 
-start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
+start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --lua-init=@"%LUA%zapret-lib.lua" ^
 --lua-init=@"%LUA%zapret-antidpi.lua" ^
@@ -31,6 +32,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --wf-udp-out=443,19294-19344,50000-50100,%GameFilterUDP% ^
 --wf-raw-part=@"%WD%windivert_part.vrchat.txt" ^
 
+%YoutubeWSProfile% ^
 --name="Domain Quic" ^
 --filter-udp=443 ^
 --hostlist="%LISTS%list-general.txt" ^
@@ -54,14 +56,14 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --filter-tcp=2053,2083,2087,2096,8443 ^
 --hostlist-domains=discord.media ^
 --payload=tls_client_hello ^
---lua-desync=multisplit:pos=2,sniext+1:seqovl=670:seqovl_pattern=tls_google ^
+--lua-desync=multisplit:pos=2,sld+2,midsld+2,endhost-3:seqovl=670:seqovl_pattern=tls_google ^
 --new ^
 
 --name="Youtube" ^
 --filter-tcp=443 ^
 --hostlist="%LISTS%list-google.txt" ^
 --payload=tls_client_hello ^
---lua-desync=multisplit:pos=2,sniext+1:seqovl=670:seqovl_pattern=tls_google:ip_id=zero ^
+--lua-desync=multisplit:pos=2,sld+2,midsld+2,endhost-3:seqovl=670:seqovl_pattern=tls_google:ip_id=zero ^
 --new ^
 
 --name="Domain TLS" ^
@@ -73,7 +75,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
 --payload=tls_client_hello ^
---lua-desync=multisplit:pos=2,sniext+1:seqovl=670:seqovl_pattern=tls_google ^
+--lua-desync=multisplit:pos=2,sld+2,midsld+2,endhost-3:seqovl=670:seqovl_pattern=tls_google ^
 --payload=http_req ^
 --lua-desync=multisplit:pos=2:seqovl=670:seqovl_pattern=tls_google ^
 --new ^
