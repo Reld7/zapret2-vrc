@@ -97,7 +97,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_gov_kyber:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov_kyber:tcp_ts=-600000 ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_gov:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov:tcp_ts=-600000 ^
 --new ^
@@ -130,7 +129,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_gov_kyber:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov_kyber:tcp_ts=-600000 ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_gov:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov:tcp_ts=-600000 ^
 --new ^
@@ -161,7 +159,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_gov_kyber:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov_kyber:tcp_ts=-600000 ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_gov:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakedsplit:pos=2:pattern=tls_gov:tcp_ts=-600000 ^
 --new ^

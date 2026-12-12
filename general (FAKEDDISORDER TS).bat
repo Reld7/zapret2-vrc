@@ -84,7 +84,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000 ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000 ^
 --new ^
@@ -112,7 +111,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000 ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000 ^
 --new ^
@@ -135,7 +133,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000:payload=tls_client_hello,unknown ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000:payload=tls_client_hello ^
 --payload=http_req ^
---lua-desync=fake:blob=stun1:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fake:blob=tls_okcdn:repeats=5:tcp_ts=-600000 ^
 --lua-desync=fakeddisorder:pos=2:pattern=tls_okcdn:tcp_ts=-600000 ^
 --new ^
