@@ -75,7 +75,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
 --payload=tls_client_hello,http_req ^
---lua-desync=hostfakesplit:host=dzen.ru:repeats=4:tcp_ts=-600000:tcp_md5 ^
+--lua-desync=hostfakesplit:host=dzen.ru:repeats=4:tcp_ts=-600000 ^
 --new ^
 
 --name="IP Quic" ^
