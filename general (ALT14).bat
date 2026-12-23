@@ -121,7 +121,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
---out-range=-d4 ^
+--out-range=d1-d4 ^
 --payload=tls_client_hello,http_req ^
 --lua-desync=fake:blob=stun2:repeats=3:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^
 --lua-desync=fake:blob=tls_sochi:repeats=6:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up ^

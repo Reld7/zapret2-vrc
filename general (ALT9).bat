@@ -112,7 +112,6 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
---out-range=-d3 ^
 --payload=tls_client_hello,http_req ^
 --lua-desync=hostfakesplit:host=dzen.ru:repeats=4:tcp_ts=-600000 ^
 --new ^
