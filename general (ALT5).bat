@@ -69,7 +69,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 
 --name="Photonengine Udp" ^
 --filter-udp=5055,5056,27001,27002 ^
---out-range=-n4 ^
+--out-range=-d4 ^
 --payload=all ^
 --lua-desync=fake:blob=game_udp:repeats=12:payload=all ^
 --new ^
@@ -79,7 +79,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --ipset="%LISTS%ipset-all.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude.txt" ^
 --ipset-exclude="%LISTS%ipset-exclude-user.txt" ^
---out-range=-n4 ^
+--out-range=-d4 ^
 --lua-desync=syndata ^
 --payload=all ^
 --lua-desync=multidisorder:pos=midsld:payload=all ^
