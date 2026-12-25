@@ -100,7 +100,7 @@ start "zapret2: %~n0" /min "%BIN%winws2.exe" %YoutubeWSOptions% ^
 --lua-desync=fake:blob=tls_okcdn:repeats=6:tcp_seq=2:tcp_ack=-66000:tcp_ts_up ^
 --new ^
 
---name="Photonengine Udp" ^
+--name="Photonengine UDP" ^
 --filter-udp=5055,5056,27001,27002 ^
 --out-range=-d4 ^
 --payload=all ^
