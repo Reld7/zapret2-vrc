@@ -21,6 +21,6 @@
 ```
 --filter-udp=5055,5056,27001,27002 ^
 --payload=all ^
---out-range=-n4 ^
+--out-range=-d4 ^
 --lua-desync=fake:blob=game_udp:repeats=12:payload=all
 ```
