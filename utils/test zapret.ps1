@@ -38,10 +38,10 @@ function Set-IpsetMode {
             Copy-Item $listFile $backupFile -Force
         } else {
             # If none, create empty backup
-            "" | Out-File $backupFile -Encoding UTF8
+            [IO.File]::WriteAllText($backupFile, "")
         }
-        # Make file empty
-        "" | Out-File $listFile -Encoding UTF8
+        # Make file empty (0 bytes): service.bat reads any other content as 'loaded'
+        [IO.File]::WriteAllText($listFile, "")
     } elseif ($mode -eq "restore") {
         if (Test-Path $backupFile) {
             Move-Item $backupFile $listFile -Force
@@ -530,6 +530,12 @@ if ($mode -eq 'select') {
 
 if ($testType -eq 'dpi') {
     $dpiTargets = @(Build-DpiTargets -CustomHost $dpiCustomHost)
+    if ($dpiTargets.Count -eq 0) {
+        Write-Host "[ERROR] No DPI targets to test: the DPI suite could not be loaded" -ForegroundColor Red
+        Write-Host "         Check access to hyperion-cs.github.io or set MONITOR_HOST to a custom host" -ForegroundColor Yellow
+        Wait-AnyKey -message "Press any key to exit..."
+        exit 1
+    }
 }
 
 # Load targets once for standard mode
